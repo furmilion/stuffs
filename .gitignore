@@ -10,6 +10,12 @@
 /scripts/~*
 /scripts/k1_rom_waves/
 /scripts/localtests/
+/scripts/localtests/libfursound
+/scripts/__pycache__/
+/scripts/roland/__pycache__/
+/scripts/roland/SC_55_ROM_Editor_v_dev2.ini
 .zed
 .idea
 update
+.clangd
+.clang-format

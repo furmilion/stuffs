@@ -74,6 +74,10 @@ All I know about it is that it has:
 ### SWP70 / YMW832-CZ
 
 Used in MODX-6, MODX-7 and MODX-8. Incredibly powerful 128-voice 6-op FM sound processor.
+This is about all that is known about it.
+
+I know someone who owns one of these, but its their only synthesizer of this family, and it costs *a whole fucking lot*, so I doubt they will want to donate one for chip decapping.
+
 Someday we will get an emlation of it.
 
 ### SWX00 / HG73C201FD / XT890A00
