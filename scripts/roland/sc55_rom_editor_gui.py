@@ -603,6 +603,8 @@ def gui(state: AppState):
                         if not hasattr(self, "manual_decompression_sample_data"): self.manual_decompression_sample_data = [0]
                         if not hasattr(self, "save_sample_rate"): self.save_sample_rate = 32000
                         if not hasattr(self, "save_path"): self.save_path = "./"
+                        if not hasattr(self, "sample_min_val"): self.sample_min_val = 0
+                        if not hasattr(self, "sample_max_val"): self.sample_max_val = 0
 
                         for rom, data in enumerate(state.loaded_roms):
                             if rom < 2: continue
@@ -616,9 +618,15 @@ def gui(state: AppState):
                         _, self.manual_decompression_wave_rom = imgui.combo("Wave ROM", self.manual_decompression_wave_rom, self.manual_decompression_available_wave_roms)
                         if imgui.button("Decompress"):
                             if self.manual_decompression_sample_length <= 0: pass
-                            else: self.manual_decompression_sample_data = engine.decompress_range(self.manual_decompression_wave_rom, self.manual_decompression_sample_address, self.manual_decompression_sample_length)
+                            else:
+                                self.manual_decompression_sample_data = engine.decompress_range(self.manual_decompression_wave_rom, self.manual_decompression_sample_address, self.manual_decompression_sample_length)
+                                self.sample_min_val = np.min(self.manual_decompression_sample_data); self.sample_max_val = np.max(self.manual_decompression_sample_data);
                         sample_plot(self.manual_decompression_sample_data, self.manual_decompression_sample_address & 15)
-
+                        imgui.text(
+                            f"sample info:\n"
+                            f"    min value: {self.sample_min_val}\n"
+                            f"    max value: {self.sample_max_val}\n"
+                        )                                         
                         center = imgui.get_main_viewport().get_center()
                         imgui.set_next_window_pos(center, imgui.Cond_.appearing, ImVec2(0.5, 0.5))
                         if imgui.button("Save WAV"):

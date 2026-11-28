@@ -15,3 +15,4 @@ Samples are from:
  - HiHat Open:          Akai -> S6000 Series            -> Volume 3     -> Hi-Hat       -> 12INCH_LIGHT_HI_HAT -> TT-HH12HO6-S
  - Ride Cymbal:         Akai -> S-Series                -> Volume 3     -> AMB RIDE CYM -> 18AMB RI.1
  - Crash/Splash Cymbal: ILIO -> Double Platinum Drums 2 -> Partition M  -> GRHKIT1D11.2 -> CRMA16  FD-L
+They all can be identified by filename as I left it untouched.

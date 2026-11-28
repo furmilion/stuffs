@@ -6,12 +6,13 @@ The engine handles the following:
     Storing currently loaded ROMs
     Storing instrument, partial, samples and etc data
     Decompressing and recompressing ROM data
-    Scrambling and descrambling ROM data
+    Scrambling and descrambling ROM data (not yet)
     Providing the GUI module with that data
 """
 
 import decoders
 import funcs
+import numpy as np
 
 CURRENT_ROMS: list[bytes] = [
     b"",  # CPU
@@ -173,7 +174,9 @@ def decompress_range(wave_rom: int = 0, start: int = 0, length: int = 0) -> list
     print(f"engine: sample waverom {wave_rom}")
     if not CURRENT_ROMS[wave_rom + 2]:
         return [0 for _ in range(length)]
-    data = [0 for _ in range(length)]
-    for addr in range(length):
-        data[addr] = data[addr - 1] - decoders.scale_fce(decoders.decode_fce(CURRENT_ROMS[wave_rom + 2], start + addr), True)
+    deltas = [decoders.decode_fce_nopostshift(CURRENT_ROMS[wave_rom + 2], start + _) for _ in range(length)]
+    data = (np.cumsum(deltas).astype(np.float32)) / 32768
+    print(len(deltas), len(data))
+    #for addr in range(length):
+    #    data[addr] = data[addr - 1] - decoders.scale_fce(decoders.decode_fce(CURRENT_ROMS[wave_rom + 2], start + addr), True)
     return data

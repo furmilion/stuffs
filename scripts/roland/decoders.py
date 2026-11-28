@@ -22,7 +22,17 @@ def decode_fce(bank: list[int] | bytes | None = None, address: int = 0) -> int:
     scaledNibble = (bank[scalars[0]]>>4) if scalars[1] else (bank[scalars[0]]&15)
     print(f"scalar at bank: {bank[scalars[0]]}, nibble: {scaledNibble}") if DEBUG else None
     bankSample = (bank[address] ^ 128) - 128
-    return (bankSample << scaledNibble) << 14
+    return (bankSample << scaledNibble) << 16
+
+def decode_fce_nopostshift(bank: list[int] | bytes | None = None, address: int = 0) -> int:
+    if not bank:
+        return 0
+    scalars = decode_fce_address(address)
+    print(f"scalars: {scalars}") if DEBUG else None
+    scaledNibble = (bank[scalars[0]]>>4) if scalars[1] else (bank[scalars[0]]&15)
+    print(f"scalar at bank: {bank[scalars[0]]}, nibble: {scaledNibble}") if DEBUG else None
+    bankSample = (bank[address] ^ 128) - 128
+    return (bankSample << scaledNibble)
 
 def scale_fce(val: int = 0, tofloat: bool = False, scale: int = 30):
     if tofloat:
@@ -46,9 +56,14 @@ if __name__ == '__main__':
         files.append(wave.read())
     for file in files:
         SIZE = len(file)
+        #deltas = [decode_fce_nopostshift(file, _) for _ in range(SIZE)]
         deltas = [decode_fce(file, _) for _ in range(SIZE)]
+        waves = (np.cumsum(deltas))
+        print(np.max(deltas))
+        print(np.max(waves))
         print(f"file {files.index(file) + 1} done")
         print(samples) if DEBUG else None
-        writer = FurWave.WaveWriter(data=np.cumsum(deltas), bitdepth=32, packed=False)
+        #writer = FurWave.WaveWriter(data=np.cumsum(deltas), bitdepth=32, packed=False)
+        writer = FurWave.WaveWriter(data=waves, bitdepth=32, packed=False)
         print(writer.get_data()) if DEBUG else None
         writer.write_file(f"./waverom_{files.index(file) + 1}.wav", True)
