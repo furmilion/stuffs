@@ -1,5 +1,3 @@
-
-
 # когда-то, сгорела какая-то библиотека (я уже названия не помню даже)
 # подожгли её с целью сокрыть от глаз людских  ужасы библиотеки сей,
 # именно этого питоновского документа
@@ -169,13 +167,11 @@ class FurADPCM:
         byte 8:
             F1 (block info end)
 
-        Each byte in Block Format 2 contains 8 samples.
-        Base step is 2. This is then raised to the power of Power value.
-        If the metadata in file tells that this file is 16-bit, then the
-        step value is additionally right-shifted 9 times. After this,
-        1 is subtracted from the final step value.
-        Each sample in a byte has 2 states: go up by step size from previous sample, or go down.
-        If there are not enough samples to fully fill a byte, then other bits are padded in a checkerboard manner.
+        Block Format 2 is special:
+            Block size is in DPCM blocks rather than bytes.
+        A single DPCM block is 4 bytes, which contains:
+            2-bit scale value
+            3-bit sample, 10 of
 
         Initial value is sample value at which decoding starts
 
@@ -262,7 +258,46 @@ class FurADPCM:
         return [0]
 
     # TODO: implement block format 2
-    def encode_block_f2(self, encdata: list[int] = None, blocksize=16) -> list[int]:
+    def encode_block_f2(self,
+                        encdata: list[int] = None,
+                        correction: int = None,
+                        verbose: bool = False,
+                        # there would have been block size but it is calculated from input samples
+                        ) -> list[int]:
+        """
+        Encodes a format 2 block.
+        :param encdata: Data to encode.
+        :param correction: Offset
+        :return: Returns a list[int] containing the block and encoded data
+        """
+        scalars = [ 1, 4, 9, 20]
+        if not encdata:
+            raise ValueError("Do not leave data empty.")
+        if type(encdata) not in [int, float, list, tuple]:
+            raise TypeError("Data must be of following types: [int, float, list, tuple].")
+        encdata = lim(255, list(encdata))  # Convert data to list if it's a tuple or other format
+        
+        blocks = ceil(len(encdata)/4) # blocks to encode
+        
+        def encode_subblock(
+            data: list[int] = None,
+            offset: int = None,
+        ):
+            if not data:
+                return [0, 0, 0, 0]
+            if not offset:
+                offset = data[0]
+            data.extend(data[-1] * (10 - len(data)))
+            current_scalar = 0
+            median = 0
+            for _ in range(10):
+                median += abs(data[_] - 128)
+            median /= 10
+            if verbose: print(median)
+            
+            
+                
+        
         return [0]
 
     def encode_block_f3(self,
