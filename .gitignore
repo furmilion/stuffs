@@ -16,7 +16,8 @@
 /scripts/roland/__pycache__/
 /scripts/roland/smp*
 /scripts/roland/wave*
-/scripts/roland/SC_55_ROM_Editor_v_dev2.ini
+/scripts/roland/SC_55_ROM_Editor_*
+/scripts/roland/55*
 .zed
 .idea
 update
