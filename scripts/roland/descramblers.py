@@ -366,27 +366,24 @@ def descramble_file_VERY_FUCKING_FAST(file: str = '', out_to: str = '', return_b
 # functions and using those.
 if __name__ == '__main__':
     # print("begin")
+    #start = time.perf_counter()
+    #descramble_file(
+    #r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom1.bin",
+    #r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom1_DED.bin")
+    #descramble_file(
+    #r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom2.bin",
+    #r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom2_DED.bin")
+    #print(f"took {time.perf_counter() - start}")
+    print("begin")
     start = time.perf_counter()
-    # descramble_file(
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom1.bin",
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom1_DED.bin")
-    # descramble_file(
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom2.bin",
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom2_DED.bin")
-    # print(f"took {time.perf_counter() - start}")
-    # print("begin")
-    # start = time.perf_counter()
-    # descramble_file_VERY_FUCKING_FAST(
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom1.bin",
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom1_DED.bin")
-    # descramble_file_VERY_FUCKING_FAST(
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom2.bin",
-    # r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\Git\Git\NukeYKT Nuked SC-55\Nuked-55 Imp\roms\mk2\waverom2_DED.bin")
-    # start = time.perf_counter()
     descramble_file_VERY_FUCKING_FAST(
-    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\Wave ROMs\Roland\Roland D-70\roland_d70_waverom-a.bin",
-    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\Wave ROMs\Roland\Roland D-70\roland_d70_waverom-a_DED.bin", _type=3)
+    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\88emu\The Usual Suspects\88emuPlayer\roms\wave\55_wave1.bin",
+    r"55_wave1_d.bin")
     descramble_file_VERY_FUCKING_FAST(
-    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\Wave ROMs\Roland\Roland D-70\roland_d70_waverom-a.bin",
-    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\Wave ROMs\Roland\Roland D-70\roland_d70_waverom-a_DED_2.bin", _type=2)
+    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\88emu\The Usual Suspects\88emuPlayer\roms\wave\55_wave2.bin",
+    r"55_wave2_d.bin")
+    descramble_file_VERY_FUCKING_FAST(
+    r"E:\D Drive (HDD)\- THE ULTIMATE STUFF COLLECTION -\very h\88emu\The Usual Suspects\88emuPlayer\roms\wave\55_wave3.bin",
+    r"55_wave3_d.bin")
+    start = time.perf_counter()
     print(f"took {time.perf_counter() - start}")

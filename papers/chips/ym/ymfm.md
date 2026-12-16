@@ -74,7 +74,7 @@ A *very* rare variant of OPP about which nothing is known about. Speculated to b
 
 #### YM2414 // OPZ
 
-A lesser known successor to OPM. Used in TX81Z rack synth an in Korg Z1 keytar.
+A lesser known successor to OPM. Used in TX81Z rack synth an in Korg Z3 guitar synthesizer.
 
 FEATURES:
 - 8 4-operator FM voices with 8 waveshapes: sine, triangle, and cut, alternate and absolute alternate variants thereof.
@@ -204,7 +204,7 @@ FEATURES:
 
 Different patch set.
 
-##### YM2423 // OPLL=X
+##### YM2423 // OPLL-X
 
 Ditto.
 
