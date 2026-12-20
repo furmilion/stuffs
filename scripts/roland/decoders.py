@@ -7,20 +7,15 @@ import FurWave
 DEBUG = False
 
 def decode_fce_address(address: int = 0):
-    print(f"decoding address {address}") if DEBUG else None
     scaleAddress=((address & 0xFFFFF) >> 5) | (address & 0xF00000) # latter for banks
-    print(f"scalar address {scaleAddress}") if DEBUG else None
     scaleNibble=address&0x10
-    print(f"scalar nibble: {1 if scaleNibble else 0} ({scaleNibble})") if DEBUG else None
     return scaleAddress, scaleNibble
 
 def decode_fce(bank: list[int] | bytes | None = None, address: int = 0) -> int:
     if not bank:
         return 0
     scalars = decode_fce_address(address)
-    print(f"scalars: {scalars}") if DEBUG else None
     scaledNibble = (bank[scalars[0]]>>4) if scalars[1] else (bank[scalars[0]]&15)
-    print(f"scalar at bank: {bank[scalars[0]]}, nibble: {scaledNibble}") if DEBUG else None
     bankSample = (bank[address] ^ 128) - 128
     return (bankSample << scaledNibble) << 16
 

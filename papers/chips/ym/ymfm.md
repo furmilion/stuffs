@@ -34,7 +34,7 @@ FEATURES:
 - External logic for literally everything
 - Is famous
 
-#### OPS2
+#### OPS3
 
 Used exclusively in SY-77/99 rackmount synths.
 
@@ -154,7 +154,7 @@ FEATURES:
 
 Revision of the chip that fixed the distortion bug, but left the 9-bit DAC.
 
-##### YMF266 // OPN2L
+##### YMF276 // OPN2L
 
 Revision of the chip that made the DAC external, increasing the sound quality.
 
@@ -268,7 +268,7 @@ FEATURES:
 - Generates sine wave by multiplying phase with itself instead of a lookup which result in a square-ish sine
 - Inverted output
 
-### YMF278 // OPL4
+#### YMF278 // OPL4
 
 A continuation to OPL line that brings sample synthesis.
 
@@ -284,3 +284,51 @@ Also requires 33.9mhz quartz.
 Has no name besides this one.
 
 Is OPL but with additional ADPCM channel.
+
+### Yamaha MA series
+
+Designed for and used in mobile devices. Least documented of all chips.
+
+### YMU757 // MA-1
+
+Mobile Audio 1.
+
+This chip is inferior even to VRC7, which by itself is a stripped version of a stripped version.
+Pathetic
+
+FEATURES:
+- 4!!!! 2-operator FM voices
+- 2 selectable operator waveforms: sine and half-sine
+- Reduced frequency range: 
+  - 4 block settings (0..3, manual advises not to use 0)
+  - 16 keycode settings (12 usable)
+
+...effectively limiting the effective frequency range to C#3 (~139hz)..C-6 (~1046hz) with multiplier 1. Wider range can be generated at the cost of making certain combinations of multipliers impossible.
+
+- Reduced multiplier range: 0..7 instead of 0..15
+- Global pitch LFO: ~6.4hz, +-13.47 cents deep; each channel has LFO enable bit
+- 16 attack rate, decay rate, release rate and sustain level settings; only 14 rates are usable
+- 64 TL levels
+- EGS bit: sets release rate to 6 on release
+- 8 feedback levels; interestingly enough applied onto carrier instead of the modulator
+- Is mono
+
+### YMU759 // MA-2
+
+A jump from a pathetic 4-voice FM synth to a proper 16-voice FM synthesizer.
+
+This one is basically OPL3 with slight changes and additions here and there
+
+FEATURES:
+- 32 operators
+- 2 modes: 2-op and 4-op
+- Exposes FM registers, allowing direct control of sound
+- 1 ADPCM channel with 4 or 8 khz playback rate
+- 8 waveforms shared with OPL3
+- 4 LFO speeds
+- 4 vibrato and tremolo depths
+- 6 algorithms (TODO: what are they?)
+
+---
+
+TODO: rest of MA series
