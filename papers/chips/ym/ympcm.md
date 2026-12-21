@@ -9,6 +9,7 @@ Generic PCM ICs used in various Yamaha devices
 ### MultiPCM / YMW258-F
 
 A sampler, featured in MU5 and TG100.
+Also early revisions of Sega Model 2 arcade, before it was replaced with 2xSCSP.
 
 Features:
 - Possible FM functionality (unlikely; no die shot to either prove or disprove this claim)
@@ -20,6 +21,31 @@ Features:
 - Hardware LFO with 8 speed and depth settings for vibrato and tremolo
 - Linear sample interpolation
 - Absolutely no effects
+
+### SCSP // YMF292
+
+Clusterfuck of a sound chip. Paired with a DSP in Sega Saturn and can address up to 512k of sample memory.
+
+FM can bleed outside its waveform bounds and read into outside memory.
+
+Features:
+- 32 "slots"; Each slot can take 2 FM inputs and select from past or current modulation sample.
+- Samples up to 65536 long
+- Support for 16-bit and 8-bit samples; note: little-endian for both 8-bit and 16-bit
+- 512k sample memory addressable
+- 5-stage 32-speed envelope
+- Rate Correction for envelope speed correction
+- Linear sample interpolation; note: only for output, modulation uses nearest neighbour
+
+### M3 // YM7119
+
+AWM tone generator and digital filter used inside SY77/99 along with OPS3.
+Seems reprogrammable.
+
+Features:
+- 16 PCM voices with linear interpolation
+- Reverse playback
+- Can address 24 bits of memory
 
 ### OPRW // YM3602
 

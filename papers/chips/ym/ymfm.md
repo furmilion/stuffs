@@ -234,7 +234,7 @@ FEATURES:
 Sound of later Sound Blasters.
 
 Clocked at 4 times the are of OPL2, requiring a quartz of 14.3mhz.
-
+Feedback is also slightly different: Yamaha averages between last 2 samples whereas CQM just uses the last sample.
 FEATURES:
 - Additional 4 waves: Alternate Sine, Absolute Alternate Sine, Square and Sawtooth (passed through the exponent table).
 - Holy shit we are quad
@@ -254,6 +254,12 @@ Also outputs at a 44.1khz rate.
 Worth mentioning as besides beind just an OPL3 clone, it is significantly more powerful and less known.
 
 Yamaha tried pursuing ESS with a lawsuit, but they won because they had a different feedback algorithm. It also produces unique distortions.
+How does it work? Simple!
+
+1. Operator generates a sample
+2. That sample is then fed into feedback circuit
+3. Feedback circuit output is fed into the input 28 more times
+4. Apply the final feedback output to operator phase
 
 Possibly even more differences are present to get around Yamaha's patents, like doing boolean fuckery
 to generate sine wave instead of a lookup, same goes for exponent table.
