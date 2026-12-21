@@ -17,7 +17,7 @@ Now to begin...
 
 ## Chips
 
-### OPS Family
+### OPS (Operator Type-S) Family
 
 #### OPS
 
@@ -25,7 +25,7 @@ Can also be called OPS1 as there is OPS2.
 
 Used in the famous DX7 synthesizer.
 
-By itself it cannot generate any sound. It requires a bunch of other chips like OPP (Operator Phase Generator) and EGS (Envelope Generator) for it to produce sound.
+By itself it cannot generate any sound. It requires EGS (Envelope Generator) for it to produce sound.
 This is where all of the FM started. Their next chip, OPM, has all of that integrated so it only needs a clock, some power and a controller to tell it what to do.
 
 FEATURES:
@@ -34,17 +34,28 @@ FEATURES:
 - External logic for literally everything
 - Is famous
 
+#### OPS2
+
+Used in TX-802
+
+Differences from predecessor unknown.
+Requires EGS2 chip for envelopes.
+
 #### OPS3
 
-Used exclusively in SY-77/99 rackmount synths.
+Used exclusively in SY-77/99 rackmount synths and their box module variants TG.
+Responsible for the AFM section.
+
+Requires EGM2 envelope generator companion chip.
+Requires PAN panning processor companion chip.
 
 Features:
 - 16 6-operator voices
 - 16 PCM voices
-- FM voice now has additional 2 inputs for a voice from PCM part and noise input, and now has 3 feedback routes. Also has 16 different waves.
-- Presumably external logic again
+- FM voice now has additional 2 inputs for a voice from AWM part and noise input, and now has 3 feedback routes. Also has 16 different waves.
 
-### OPM Family
+
+### OPM (Operator Type-M) Family
 
 Classic sound of various arcades.
 
@@ -92,7 +103,7 @@ FEATURES:
 
 A rare variation of OPZ. Only extends the fixed frequency range down to 0hz
 
-### OPN Family
+### OPN (Operator Type-N) Family
 
 This is where the sound of Sega Genesis was born.
 
@@ -158,7 +169,7 @@ Revision of the chip that fixed the distortion bug, but left the 9-bit DAC.
 
 Revision of the chip that made the DAC external, increasing the sound quality.
 
-### OPL Family
+### OPL (Operator Type-L) Family
 
 The classic sound of Sound Blasters and AdLibs
 
