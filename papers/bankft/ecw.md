@@ -188,4 +188,52 @@ to produce sound output.
 
 ---
 
+## Arrays
+
+All array entries are of type `unsigned short` (aka `uint16_t`)
+
+### Array #3
+
+Each entry of this array is assigned a sample header ID.
+
+### Array #2
+
+Each entry of this array is assigned an entry ID from array #3
+
+### Array #1
+
+Each entry of this array is assigned an entry ID from array #2
+
+## Maps
+
+All array entries are of type `unsigned short` (aka `uint16_t`)
+
+If there are multiple maps, they are squential.
+
+### Drum note map
+
+This is simply an array that maps instruments to one of 128 MIDI notes.
+
+Each entry of this array is assigned an instrument ID.
+
+### Drum kit map
+
+This is simply an array that maps drum note maps to drum kits.
+
+Each entry of this array is assigned a drum note map ID.
+
+### Patch map
+
+This is simply an array that maps instruments to Program Changes.
+
+Each entry of this array is assigned an instrument ID.
+
+### Bank map
+
+This is simply an array that maps patch maps to MIDI banks
+
+Each entry of this array is assigned a patch map ID.
+
+---
+
 TODO: what do arrays do?
