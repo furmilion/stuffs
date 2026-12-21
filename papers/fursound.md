@@ -1,40 +1,10 @@
 # What is Fursound?
+
 Fursound is my sound engine. Initially written in Python, and later ported to C (with the help of AI, obviously, I barely know any C).
 
 It can do some basic wavetable/sample and 8-operator FM synthesis.
 
-It has a few default shapes to choose from for FM, apart from samples:
-- Square
-- Pulse (yeah they are different waves internally)
-- Sine (OPL3 wave 1)
-- Sawtooth
-- "Sample" (leftover, produces no sound by itself and an actual sample is used internally)
-- "Wavetable" (leftover, produces no sound by itself and an actual sample is used internally)
-- Triangle
-- None (produces no sound and only ticks phase, unlike any wave with volume 0)
-- Half Sine (OPL3 wave 2)
-- Absolute Sine (OPL3 wave 3)
-- Quarter Sine (OPL3 wave 4)
-- Even Sine (OPL3 wave 5)
-- Even Absolute Sine (OPL3 wave 6)
-- Log Saw/Accumulator (Sawtooth passed through OPL's log table, also OPL3 wave 7)
-
-Additional waves pending:
-- Quarter Sine Alt
-- Quarter Sine True
-- Half Accum
-- Abs Accum
-- CQM variations of all OPL waves; the difference is really subtle but noticeable: sine waves sound a *liiiittle* bit square-ish; also all the waves have inverted output
-- OPZ Triangle (wave 2)
-- OPZ Cut Triangle (wave 4)
-- OPZ Even Triangle (wave 6)
-- OPZ Even Absolute Triangle (wave 8)
-- OPZ Absolute Triangle (not present on actual chip)
-- OPZ Quarter Triangle (not present on actual chip)
-- MA7 and SY77/99 waves
-- Half, Absolute, Quarter, Quarter Alt, Quarter True, and all of those with Even Period variant variations of all waves
-
-The only reason for these to be pending is because the engine allows, and the bank format too.
+It features over 200 built-in waveforms for FM synthesis.
 
 Why was the sound engine made? Why not?
 If it can make sound, I will fuck with it.
@@ -68,34 +38,42 @@ FM here has all the basic Yamaha FM business: carriers, modulators, feedback, al
 
 It can have up to 8 operators, with a configurable modulation matrix.
 An FM channel has these elements:
-- FM Modulation matrix
+- FM matrix
+- RM matrix
+- Oscillator Sync matrix
+- Envelope Sync matrix
 
-... aaaand thats it for now.
+### Envelope Sync
+
+Envelope sync is a feature similar to SSG-EG and CSM in Yamaha OPN chips.
+
+When enabled, volume envelope gains following parameters:
+- Timebase: unit of envelope speed. Can be either seconds (the usual) or operator cycles
+- Sync type: how the envelope responds to sync signals. Can either be either Reset (hard sync) or Loop (soft sync)
+- End-of-loop type: how the envelope behaves when it reaches the end of Decay 2 phase. can either be Loop (no sync) or Hold (soft sync)
+- Frequency source: used when timebase is operator cycles. Source operator from which the frequency is used
+- Sync matrix: decides which operators does the envelope take sync signals from.
+
+A sync signal is sent when an operator's cycle ends.
+
+### Operator
 
 A single operator has these elements:
 - Waveform (either a builtin one or a sample)
 - Multiplier (multiplies channel frequency by the given value for this operator)
 - Frequency
 - Feedback (previous operator output is multiplied by this and sent back to the operator input)
-- Modulation Input Multiplier (all values sent as modulation input are multiplied by this before being applied)
+- Modulation Input Multiplier
+- Modulation Output Multiplier
+- Ring Modulation Input Multiplier
+- Ring Modulation Output Multiplier
 - Pulse Width, for the Pulse wave
-- Modulation Output Volume (known as just "volume" in the code, multiplier for modulation output)
-- Output Volume (multiplier for general output)
+- Initial phase
+- 5-stage envelope, along with a toggle for logarithmic volume
+- Output Volume (multiplier for channel output)
 - Half-cycle Length (half cycle because of how Triangle was made by producing a Saw of length and slapping a reversed copy of it at the end)
 - Pan (panning for output)
 
-I additionally planned "stereo FM", that is panning affecting carrier operators'
-channels separately, but that would technically mean 16 operators.
-
-Pending additions:
-- Ring Mod Matrix, Output and Input multipliers
-- Hard Sync Matrix
-- Envelope Hard Sync Matrix
-- Key-scaled modulation parameters
-- Velocity-scaled modulation parameters
-
-These additions will ramp up already complex patch creation process up into the sky,
-but will also allow for more insane flexibility in sound.
 
 ## Close look at Sample Synthesis
 
@@ -108,9 +86,14 @@ It has:
 - Volume
 - Pan
 
-Pending additions:
-- Key-scaled Volume and Pan
-- Velocity-scaled Pan
+# Driver layer
+
+The driver adds a superset of additional features on top of basic engine abilities.
+Currently it:
+- Automatically manages voices
+- Allows various parameters to be scaled by key and velocity
+- Accepts sound banks for sound playback
+- Allows modification of sounds via MIDI control changes
 
 # MIDI
 
