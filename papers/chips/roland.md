@@ -26,9 +26,22 @@ Features:
 - 8 pan levels with no center. pain lmao
 - Every 4 voices polarity inverts
 - Even-numbered voices can ring modulate with a previous one
-- 2 hardware ramps, one for filter and one for amplitude
+- 2 hardware ramps, one for filter cutoff and one for amplitude
 - Sample can be 2048 samples long at minimum and must be a power of two
 - Sample position in ROM must be divisible by its size
+
+### Fujitsu MB87419 + MB87420 // LP
+
+What D-70 uses. This is the most boring chip out there.
+Uses proprietary LDPCM codec.
+
+Features:
+- 32 voices
+- Singular ramp for volume
+- Mono
+- 4 megabytes of space sddressable
+
+This is it. 
 
 ### TC24SC201AF-002 / GP and TC6116AF / GP4
 
@@ -42,9 +55,25 @@ Features:
 - Only supports proprietary FCE-DPCM codec
 - Includes an on-chip DSP for reverb and chorus processing
 - On-chip resonant high-pass/low-pass filter
-- 3 hardware ramps per channel: 2 for volume, 1 for filter
+- 3 hardware ramps per channel: 2 for volume, 1 for filter cutoff
 - Custom 4-point interpolation
 - Reverse playback and ping-pong looping support
 
 The codec used in this and many more of Roland chips can comfortably compress samples with up to ~24 bits of dynamic range,
 however any synths that use it generally only wander around 16 bits.
+
+### XP
+
+No less generic but way more advanced and 64-voice DPCM sampler chip.
+This absolute chonky boi packs in a built-in *programmable* DSP for
+more than just chorus and reverb, and a slightly different filtering unit.
+
+Features:
+- 64 sample voices
+- ***One hundred twenty eight*** megabytes of addressable space. Still in banks of 1 megabyte.
+- Supports both FCE- and LDPCM
+- On-chip programmable DSP
+- On-chip resonant low-pass/band-pass/high-pass/band-stop filter
+- 5 hardware ramps per voice: 2 for volume, 1 for filter cutoff, 1 for filter resonance and 1 for pitch (with +-2 octave range)
+- Same interpolation as in GP
+- Reverse and ping-pong looping support
